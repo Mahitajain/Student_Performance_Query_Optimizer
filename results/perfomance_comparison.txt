@@ -1,0 +1,30 @@
+Performance Comparison Report
+-----------------------------
+
+Dataset:
+Student Performance Dataset
+Total Records: ~6,320
+
+Query Evaluated:
+final_score BETWEEN 10 AND 15
+AND internet = 'yes'
+AND school LIKE 'GP%'
+
+Baseline Execution (MySQL):
+Execution Method: Native SQL Query
+Average Execution Time: 0.23007641 seconds
+
+Optimized Execution (Custom Query Processor):
+Execution Method:
+- Binary-search–based range index
+- Hash-based categorical index
+- Compressed Trie (disk-backed)
+Average Execution Time: 0.13612333 seconds
+
+Speedup:
+Approximately 1.69x faster than native MySQL execution
+41% reduction in query execution time
+
+Measurement Notes:
+Execution times are averaged over three runs to ensure fairness.
+Index build time is excluded from query execution time.
